@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anjhamy - Detalles que enamoran</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .badge-animacion {
+            animation: bounce 0.3s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        #lista-carrito::-webkit-scrollbar {
+            width: 6px;
+        }
+        #lista-carrito::-webkit-scrollbar-thumb {
+            background-color: #fbcfe8;
+            border-radius: 3px;
+        }
+        .seccion-oculta {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="bg-pink-50/30 font-sans flex flex-col min-h-screen">
+
+    <header class="bg-rose-500 text-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wider cursor-pointer font-serif" onclick="cambiarPestaña('inicio')">👑 ANJHAMY</h1>
+            <nav>
+                <ul class="flex space-x-4 md:space-x-6 items-center font-medium text-sm md:text-base">
+                    <li><button type="button" onclick="cambiarPestaña('inicio')" class="hover:text-rose-200 transition p-2">Inicio</button></li>
+                    <li><button type="button" onclick="cambiarPestaña('productos')" class="hover:text-rose-200 transition p-2">Productos</button></li>
+                    <li><button type="button" onclick="cambiarPestaña('nosotros')" class="hover:text-rose-200 transition p-2">Nosotros</button></li>
+                    <li><button type="button" onclick="cambiarPestaña('contacto')" class="hover:text-rose-200 transition p-2">Contacto</button></li>
+                    <li>
+                        <button id="btn-carrito" type="button" class="bg-rose-600 hover:bg-rose-700 px-4 py-2 rounded-lg flex items-center space-x-2 transition relative shadow">
+                            <span>🛒 Carrito</span>
+                            <span id="contador-carrito" class="bg-white text-rose-600 text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center absolute -top-2 -right-2 border border-rose-500">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="flex-grow">
+        
+        <section id="pestaña-inicio" class="seccion-pagina w-full max-w-7xl mx-auto md:py-6 md:px-4">
+            <div class="bg-white shadow-xl md:rounded-2xl overflow-hidden border border-pink-100">
+                <div id="contenedor-banner" class="bg-gradient-to-r from-rose-100 to-pink-200 text-center flex flex-col justify-center items-center min-h-[320px] relative">
+                    <img 
+                        id="banner-img"
+                        class="w-full h-auto object-cover md:rounded-xl shadow-sm block" 
+                        src="banner.png" 
+                        alt="Anjhamy Banner Oficial"
+                        onerror="manejarErrorBanner()"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <section id="pestaña-productos" class="seccion-pagina container mx-auto px-4 py-8 seccion-oculta">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-serif font-bold text-gray-800 mb-2">Nuestro Catálogo Exclusivo</h2>
+                <p class="text-gray-600 max-w-md mx-auto">Selecciona los regalos que deseas y gestiónalos desde el carrito antes de enviar tu orden.</p>
+            </div>
+            <div id="contenedor-productos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                </div>
+        </section>
+
+        <section id="pestaña-nosotros" class="seccion-pagina container mx-auto px-4 py-8 seccion-oculta">
+            <div class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-md mt-10 border border-pink-100">
+                <h2 class="text-3xl font-serif font-bold text-gray-800 mb-4 text-center">Sobre Nosotros</h2>
+                <p class="text-gray-600 leading-relaxed mb-6 text-justify">
+                    En <strong>Anjhamy</strong> nos dedicamos a transformar sentimientos en piezas tangibles. Este canal web y sistema de cotización frontend ha sido desarrollado como nuestro proyecto integrador para la Unidad 1 de Ingeniería de Sistemas. Buscamos demostrar cómo herramientas de maquetación semántica (HTML5), combinadas con frameworks modernos de diseño utilitario (Tailwind CSS) y lógica estructurada en el cliente (JavaScript Vanilla), permiten optimizar procesos comerciales y mejorar la interacción directa con emprendimientos locales mediante automatizaciones de mensajería API.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                    <div class="p-4 bg-rose-50/50 rounded-lg border border-rose-100">
+                        <h4 class="font-bold text-rose-800 mb-1">💡 Propósito Técnico</h4>
+                        <p class="text-sm text-gray-600">Crear arquitecturas web funcionales de carga ligera optimizadas para la conversión directa.</p>
+                    </div>
+                    <div class="p-4 bg-rose-50/50 rounded-lg border border-rose-100">
+                        <h4 class="font-bold text-rose-800 mb-1">🎨 Enfoque de Experiencia</h4>
+                        <p class="text-sm text-gray-600">Garantizar una interfaz intuitiva con flujos dinámicos que no requieran recargas de servidor externas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pestaña-contacto" class="seccion-pagina container mx-auto px-4 py-8 seccion-oculta">
+            <div class="max-w-lg mx-auto bg-white p-8 rounded-xl shadow-md mt-10 border border-pink-100">
+                <h2 class="text-3xl font-serif font-bold text-gray-800 mb-2 text-center">Contáctanos</h2>
+                <p class="text-sm text-gray-500 text-center mb-6">Completa los datos para escribirnos directo a nuestro canal de atención.</p>
+                
+                <form id="formulario-contacto" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Tu Nombre</label>
+                        <input type="text" id="form-nombre" required class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-rose-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Mensaje o Consulta Especial</label>
+                        <textarea id="form-mensaje" rows="4" required class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-rose-400 focus:outline-none" placeholder="Hola Anjhamy, deseo cotizar un arreglo personalizado para..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center space-x-2 transition shadow-md">
+                        <span>📱 Enviar Consulta a WhatsApp</span>
+                    </button>
+                </form> 
+            </div>
+        </section>
+
+    </div>
+
+    <div id="modal-carrito" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4 shadow-xl">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">🛒 Tu Pedido Solicitado</h3>
+            <div id="lista-carrito" class="space-y-3 max-h-60 overflow-y-auto mb-4">
+                <p class="text-gray-500 text-center py-4">El carrito está vacío.</p>
+            </div>
+            <div class="border-t pt-4 flex justify-between items-center font-bold text-lg text-gray-800 mb-6">
+                <span>Total Estimado:</span>
+                <span id="total-carrito">S/. 0.00</span>
+            </div>
+            <div class="flex space-x-3">
+                <button id="btn-cerrar-modal" type="button" class="w-1/2 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 rounded-lg transition">Cerrar</button>
+                <button id="btn-pagar" type="button" class="w-1/2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2 rounded-lg transition">Enviar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-900 text-gray-400 py-6 text-center text-sm border-t border-gray-800 mt-auto">
+        <p>&copy; 2026 ANJHAMY - Detalles que enamoran. Proyecto Académico de Ingeniería de Sistemas.</p>
+    </footer>
+
+    <script>
+        const productos = [
+            { 
+                id: 1, 
+                nombre: "Osito de Peluche 'Te Quiero' Premium", 
+                precio: 65.00, 
+                categoria: "Peluches", 
+                img: "osito.png",
+                svgFallback: `<div class="w-full h-full bg-orange-50 flex flex-col items-center justify-center text-amber-600 p-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-1" fill="currentColor" viewBox="0 0 24 24">
+                        <circle cx="6" cy="6" r="2.5"/>
+                        <circle cx="18" cy="6" r="2.5"/>
+                        <circle cx="12" cy="13" r="6.5"/>
+                        <circle cx="9" cy="11" r="1"/>
+                        <circle cx="15" cy="11" r="1"/>
+                        <ellipse cx="12" cy="14" rx="2" ry="1.5" fill="#d97706"/>
+                        <path d="M7 19c0-1.5 1-3 2.5-3.5M17 19c0-1.5-1-3-2.5-3.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                    </svg>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-700">🧸 Peluche Premium</span>
+                </div>`
+            },
+            { 
+                id: 2, 
+                nombre: "Ramo de Flores Tejidas a Mano (Crochet)", 
+                precio: 85.00, 
+                categoria: "Flores", 
+                img: "flores.png",
+                svgFallback: `<div class="w-full h-full bg-rose-50 flex flex-col items-center justify-center text-rose-500 p-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-1.5-3.5-3-7-3-10a3 3 0 116 0c0 3-1.5 6.5-3 10z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 18c-1-2.5-2-5-2-7.5a2.5 2.5 0 115 0c0 2.5-1 5-3 7.5z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 18c1-2.5 2-5 2-7.5a2.5 2.5 0 10-5 0c0 2.5 1 5 3 7.5z" />
+                    </svg>
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-700">🌹 Flores Crochet</span>
+                </div>`
+            },
+            { 
+                id: 3, 
+                nombre: "Caja Sorpresa 'Para Alguien Especial'", 
+                precio: 45.00, 
+                categoria: "Regalos", 
+                img: "caja.png",
+                svgFallback: `<div class="w-full h-full bg-purple-50 flex flex-col items-center justify-center text-purple-500 p-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-13.5h17.25c.621 0 1.125-.504 1.125-1.125V6.375c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.125c0 .621.504 1.125 1.125 1.125z" />
+                    </svg>
+                    <span class="text-xs font-bold uppercase tracking-wider text-purple-700">🎁 Caja Detalle</span>
+                </div>`
+            }
+        ];
+
+        let carrito = [];
+        const miNumeroTelefono = "51968779763";
+
+        function cambiarPestaña(idPestaña) {
+            const secciones = document.querySelectorAll('.seccion-pagina');
+            secciones.forEach(seccion => seccion.classList.add('seccion-oculta'));
+            
+            const seccionObjetivo = document.getElementById(`pestaña-${idPestaña}`);
+            if (seccionObjetivo) {
+                seccionObjetivo.classList.remove('seccion-oculta');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function manejarErrorBanner() {
+            const contenedor = document.getElementById('contenedor-banner');
+            if (contenedor) {
+                contenedor.innerHTML = `
+                    <div class="w-full bg-gradient-to-r from-rose-400 via-pink-400 to-rose-500 py-16 px-6 flex flex-col md:flex-row items-center justify-between text-white relative overflow-hidden min-h-[340px]">
+                        <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="absolute left-1/3 top-5 w-24 h-24 bg-pink-300/20 rounded-full blur-xl pointer-events-none"></div>
+                        
+                        <div class="md:w-2/3 text-left space-y-4 z-10 md:pl-8">
+                            <span class="bg-white/20 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-sm">
+                                ✨ Catálogo Oficial 2026
+                            </span>
+                            <h2 class="text-4xl md:text-5xl font-serif font-extrabold tracking-wide drop-shadow-sm">
+                                Anjhamy
+                            </h2>
+                            <p class="text-xl md:text-2xl font-light text-rose-50 drop-shadow-sm font-sans">
+                                Detalles que enamoran, hechos 100% a mano.
+                            </p>
+                            <p class="text-sm text-rose-100 max-w-lg leading-relaxed pt-1 opacity-90">
+                                Explora nuestra exclusiva colección de peluches premium, arreglos personalizados y cajas sorpresa diseñadas para capturar momentos inolvidables.
+                            </p>
+                            <div class="pt-2">
+                                <button type="button" onclick="cambiarPestaña('productos')" class="bg-white text-rose-600 hover:bg-rose-50 font-bold px-6 py-2.5 rounded-xl shadow-md transition-all hover:scale-105 text-sm">
+                                    🛍️ Ver Catálogo Exclusivo
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="hidden md:flex md:w-1/3 justify-center z-10 pr-8">
+                            <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-xl animate-pulse">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-28 w-28 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-13.5h17.25c.621 0 1.125-.504 1.125-1.125V6.375c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.125c0 .621.504 1.125 1.125 1.125z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function manejarErrorImagenProducto(id, elementoContenedorId) {
+            const producto = productos.find(p => p.id === id);
+            const contenedorImagen = document.getElementById(elementoContenedorId);
+            if (producto && contenedorImagen) {
+                contenedorImagen.innerHTML = producto.svgFallback;
+            }
+        }
+
+        function renderizarProductos() {
+            const contenedor = document.getElementById('contenedor-productos');
+            if (!contenedor) return;
+            
+            contenedor.innerHTML = '';
+            productos.forEach(producto => {
+                const tarjeta = document.createElement('div');
+                tarjeta.className = "bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all border border-rose-100 flex flex-col";
+                
+                const contenedorImgId = `img-container-${producto.id}`;
+                
+                tarjeta.innerHTML = `
+                    <div id="${contenedorImgId}" class="h-56 w-full overflow-hidden relative bg-gray-100 flex items-center justify-center">
+                        <img 
+                            class="w-full h-full object-cover block" 
+                            src="${producto.img}" 
+                            alt="${producto.nombre}"
+                            onerror="manejarErrorImagenProducto(${producto.id}, '${contenedorImgId}')"
+                        >
+                        <span class="absolute top-3 left-3 bg-rose-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm z-10">${producto.categoria}</span>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-lg font-serif font-bold text-gray-900 mt-1">${producto.nombre}</h4>
+                        </div>
+                        <div class="mt-5 flex items-center justify-between">
+                            <span class="text-xl font-mono font-bold text-rose-600">S/. ${producto.precio.toFixed(2)}</span>
+                            <button type="button" onclick="agregarAlCarrito(${producto.id})" class="bg-rose-500 hover:bg-rose-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors shadow">
+                                Añadir al Pedido
+                            </button>
+                        </div>
+                    </div>
+                `;
+                contenedor.appendChild(tarjeta);
+            });
+        }
+
+        function agregarAlCarrito(id) {
+            const productoSeleccionado = productos.find(p => p.id === id);
+            if (productoSeleccionado) {
+                carrito.push(productoSeleccionado);
+                actualizarInterfazCarrito();
+                
+                const contador = document.getElementById('contador-carrito');
+                if (contador) {
+                    contador.classList.add('badge-animacion');
+                    setTimeout(() => contador.classList.remove('badge-animacion'), 300);
+                }
+            }
+        }
+
+        function actualizarInterfazCarrito() {
+            const contador = document.getElementById('contador-carrito');
+            const lista = document.getElementById('lista-carrito');
+            const totalTxt = document.getElementById('total-carrito');
+            
+            if (contador) contador.textContent = carrito.length;
+            if (!lista) return;
+
+            if (carrito.length === 0) {
+                lista.innerHTML = `<p class="text-gray-400 text-center py-6 text-sm">No has agregado detalles aún.</p>`;
+                if (totalTxt) totalTxt.textContent = "S/. 0.00";
+                return;
+            }
+            
+            lista.innerHTML = '';
+            let total = 0;
+            
+            carrito.forEach((item, index) => {
+                total += item.precio;
+                const elemento = document.createElement('div');
+                elemento.className = "flex justify-between items-center bg-rose-50/40 p-2.5 rounded-lg border border-rose-100 text-sm";
+                elemento.innerHTML = `
+                    <span class="font-medium text-gray-800">${item.nombre}</span>
+                    <div class="flex items-center space-x-3">
+                        <span class="text-rose-600 font-mono font-bold">S/. ${item.precio.toFixed(2)}</span>
+                        <button type="button" onclick="eliminarDelCarrito(${index})" class="text-gray-400 hover:text-rose-600 font-bold transition">✕</button>
+                    </div>
+                `;
+                lista.appendChild(elemento);
+            });
+            
+            if (totalTxt) totalTxt.textContent = `S/. ${total.toFixed(2)}`;
+        }
+
+        function eliminarDelCarrito(index) {
+            carrito.splice(index, 1);
+            actualizarInterfazCarrito();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarProductos();
+            actualizarInterfazCarrito();
+
+            const btnCarrito = document.getElementById('btn-carrito');
+            const modalCarrito = document.getElementById('modal-carrito');
+            const btnCerrarModal = document.getElementById('btn-cerrar-modal');
+            const btnPagar = document.getElementById('btn-pagar');
+            const formularioContacto = document.getElementById('formulario-contacto');
+
+            if (btnCarrito && modalCarrito) {
+                btnCarrito.addEventListener('click', () => modalCarrito.classList.remove('hidden'));
+            }
+            if (btnCerrarModal && modalCarrito) {
+                btnCerrarModal.addEventListener('click', () => modalCarrito.classList.add('hidden'));
+            }
+            
+            if (btnPagar && modalCarrito) {
+                btnPagar.addEventListener('click', () => {
+                    if(carrito.length > 0) {
+                        let resumenMensaje = "¡Hola Anjhamy! Deseo realizar el siguiente pedido:\n\n";
+                        let totalPedido = 0;
+                        
+                        carrito.forEach((item, index) => {
+                            resumenMensaje += `${index + 1}. ${item.nombre} - S/. ${item.precio.toFixed(2)}\n`;
+                            totalPedido += item.precio;
+                        });
+                        
+                        resumenMensaje += `\n*Total Estimado:* S/. ${totalPedido.toFixed(2)}`;
+                        
+                        const urlWhatsApp = `https://api.whatsapp.com/send?phone=${miNumeroTelefono}&text=${encodeURIComponent(resumenMensaje)}`;
+                        window.open(urlWhatsApp, '_blank');
+                        
+                        carrito = [];
+                        actualizarInterfazCarrito();
+                        modalCarrito.classList.add('hidden');
+                    }
+                });
+            }
+
+            if (formularioContacto) {
+                formularioContacto.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const nombre = document.getElementById('form-nombre').value;
+                    const mensaje = document.getElementById('form-mensaje').value;
+                    
+                    const textoFormateado = encodeURIComponent(`¡Hola Anjhamy! Mi nombre es ${nombre}. Consulta: ${mensaje}`);
+                    const urlWhatsApp = `https://api.whatsapp.com/send?phone=${miNumeroTelefono}&text=${textoFormateado}`;
+                    
+                    window.open(urlWhatsApp, '_blank');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
